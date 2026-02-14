@@ -15,8 +15,67 @@ dependencies = [
 dev = [
     "pytest",
     "pytest-asyncio",
+    "ruff",
+    "ty",
 ]
 
+# ---------------------------------------------------------------------------
+# Ruff – linter & formatter
+# ---------------------------------------------------------------------------
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+src = ["src", "tests"]
+exclude = ["main.py"]
+
+[tool.ruff.lint]
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort
+    "UP",     # pyupgrade (modernize syntax)
+    "B",      # flake8-bugbear
+    "SIM",    # flake8-simplify
+    "N",      # pep8-naming
+    "RUF",    # ruff-specific rules
+    "ASYNC",  # flake8-async
+    "S",      # flake8-bandit (security)
+    "T20",    # flake8-print (catch stray prints)
+    "PTH",    # flake8-use-pathlib
+    "RET",    # flake8-return
+    "C4",     # flake8-comprehensions
+    "PIE",    # flake8-pie (misc. lint)
+]
+ignore = [
+    "S101",   # allow assert in tests
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = [
+    "S101",   # assert is fine in tests
+    "T20",    # print is fine in tests
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["ocean"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+# ---------------------------------------------------------------------------
+# ty – type checker
+# ---------------------------------------------------------------------------
+[tool.ty.environment]
+python-version = "3.11"
+
+[tool.ty.src]
+root = "src"
+
+# ---------------------------------------------------------------------------
+# Pytest
+# ---------------------------------------------------------------------------
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
