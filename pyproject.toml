@@ -5,7 +5,7 @@ description = "AI-powered conversational agent for Big Five (OCEAN) personality 
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "openai",
+    "dspy",
     "pydantic",
     "pydantic-settings",
     "rich",
