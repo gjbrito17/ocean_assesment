@@ -58,7 +58,7 @@ ignore = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["ocean"]
+known-first-party = ["domain", "application", "infrastructure", "routers"]
 
 [tool.ruff.format]
 quote-style = "double"
@@ -69,9 +69,7 @@ indent-style = "space"
 # ---------------------------------------------------------------------------
 [tool.ty.environment]
 python-version = "3.11"
-
-[tool.ty.src]
-root = "src"
+root = ["./src"]
 
 # ---------------------------------------------------------------------------
 # Pytest
@@ -82,7 +80,7 @@ testpaths = ["tests"]
 pythonpath = ["src"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/ocean"]
+packages = ["src/domain", "src/application", "src/infrastructure", "src/routers"]
 
 [build-system]
 requires = ["hatchling"]
