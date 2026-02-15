@@ -1,0 +1,75 @@
+$ uv run ocean
+
+╭───────────────────────────────────────────────────────────────╮
+│ OCEAN — Big Five Personality Assessment                       │
+│                                                               │
+│ I'll ask you a few questions to learn about your personality. │
+│ Answer naturally — there are no right or wrong answers.       │
+│ Type quit or exit to end early.                               │
+╰───────────────────────────────────────────────────────────────╯
+
+Assistant: Can you describe a time when you tried something completely new or different? What did you do, and how did it go?
+
+
+
+You: I once took on a project using tools and technologies I had never worked with before. I focused on learning the basics quickly, asked for guidance when needed, and progressed step by step until I was able to contribute effectively and achieve a positive outcome.
+Assistant: Can you describe how you approached breaking down the project into manageable parts and ensuring each step was completed effectively?
+
+
+
+You: Primero identifiqué los objetivos principales y dividí el proyecto en tareas más pequeñas y manejables con prioridades claras. Después fui completando cada paso de forma ordenada, revisando el progreso y ajustando el plan cuando era necesario para asegurar que todo se ejecutara correctamente.
+Assistant: ¿Puede describir una experiencia en la que trabajó en equipo para lograr un objetivo común? ¿Cómo se aseguró de que todos los miembros del equipo contribuyeran eficazmente?
+
+
+
+You: En un proyecto reciente trabajé con un equipo para cumplir un objetivo con un plazo ajustado. Me aseguré de que todos contribuyeran eficazmente manteniendo una comunicación clara, definiendo responsabilidades según las fortalezas de cada uno y revisando el progreso de forma conjunta.
+Assistant: ¿Puede describir una situación en la que tuvo que ser flexible o considerar las perspectivas de otros para mantener un buen ambiente de trabajo en el equipo?
+
+
+
+You: En una ocasión surgieron diferentes opiniones sobre cómo abordar una tarea y fue necesario adaptarse para mantener un buen ambiente. Escuché las perspectivas de los demás, busqué puntos en común y ajusté mi enfoque para llegar a una solución que funcionara para todo el equipo.
+Assistant: ¿Puede describir una situación en la que enfrentó un desafío significativo o estrés laboral? ¿Cómo gestionó sus emociones y mantuvo su productividad en ese contexto?
+
+
+
+You: En una ocasión tuve que gestionar un proyecto con plazos muy ajustados y varios imprevistos, lo que generó bastante presión. Mantuve la calma, prioricé tareas y me centré en avanzar paso a paso, lo que me permitió gestionar el estrés y mantener la productividad.
+Assistant: Gracias por compartir esa experiencia. Ahora prepararé su perfil de personalidad basado en las respuestas proporcionadas.
+
+
+
+
+
+                                                                 Big Five Personality Profile
+┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Dimension         ┃  Score  ┃ Reasoning                                                                                                                    ┃
+┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Openness          │   5/5   │ El entrevistado muestra alta apertura al abordar proyectos con herramientas nuevas, demostrando curiosidad y disposición     │
+│                   │         │ para aprender. Su capacidad para adaptarse a situaciones inesperadas y encontrar soluciones creativas refleja una mente      │
+│                   │         │ flexible e innovadora.                                                                                                       │
+├───────────────────┼─────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Conscientiousness │   5/5   │ Muestra un alto nivel de responsabilidad al dividir proyectos en tareas específicas, priorizar actividades y mantener un     │
+│                   │         │ seguimiento sistemático del progreso. Su enfoque estructurado y la capacidad para ajustar planes cuando es necesario         │
+│                   │         │ demuestran una gran organización y disciplina personal.                                                                      │
+├───────────────────┼─────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Extraversion      │   4/5   │ Aunque participa activamente en dinámicas de equipo, su respuesta se centra más en el proceso de trabajo que en la           │
+│                   │         │ interacción social. No hay evidencia explícita de energía social o preferencia por entornos grupales, lo que sugiere un      │
+│                   │         │ perfil moderadamente reservado.                                                                                              │
+├───────────────────┼─────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Agreeableness     │   4/5   │ Destaca su habilidad para fomentar la colaboración mediante la comunicación clara, el reconocimiento de fortalezas           │
+│                   │         │ individuales y la búsqueda de puntos en común. Su actitud empática al considerar perspectivas alternativas refleja un alto   │
+│                   │         │ grado de cooperatividad.                                                                                                     │
+├───────────────────┼─────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Neuroticism       │   2/5   │ Muestra una gran capacidad para manejar el estrés manteniendo la calma y enfoque, sin evidencia de ansiedad o inestabilidad  │
+│                   │         │ emocional. Su actitud proactiva ante los desafíos sugiere baja propensión a la neuroticismo.                                 │
+└───────────────────┴─────────┴──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+╭───────────────────────────────────────────────────────────────────────── Insight ──────────────────────────────────────────────────────────────────────────╮
+│ El perfil revela una persona altamente organizada y responsable (conscientiousness 4.9) que aborda con creatividad (openness 4.8) situaciones complejas,   │
+│ combinando un enfoque estructurado con flexibilidad. Muestra habilidades interpersonales sólidas (agreeableness 4.3) al fomentar el trabajo en equipo y la │
+│ colaboración. Su capacidad para manejar el estrés de manera efectiva (neuroticism 2.5) refleja una gran estabilidad emocional, aunque su estilo más        │
+│ reservado sugiere un perfil moderadamente introvertido.                                                                                                    │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────────╮
+│ Thanks for chatting! Goodbye. │
+╰───────────────────────────────╯
