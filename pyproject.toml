@@ -11,6 +11,9 @@ dependencies = [
     "rich",
 ]
 
+[project.scripts]
+ocean = "presentation.cli:cli_entry"
+
 [dependency-groups]
 dev = [
     "pytest",
@@ -26,7 +29,6 @@ dev = [
 target-version = "py311"
 line-length = 88
 src = ["src", "tests"]
-exclude = ["main.py"]
 
 [tool.ruff.lint]
 select = [
@@ -58,7 +60,7 @@ ignore = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["domain", "application", "infrastructure", "routers"]
+known-first-party = ["domain", "application", "infrastructure", "presentation"]
 
 [tool.ruff.format]
 quote-style = "double"
@@ -80,7 +82,7 @@ testpaths = ["tests"]
 pythonpath = ["src"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/domain", "src/application", "src/infrastructure", "src/routers"]
+packages = ["src/domain", "src/application", "src/infrastructure", "src/presentation"]
 
 [build-system]
 requires = ["hatchling"]
