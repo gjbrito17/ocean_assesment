@@ -1,5 +1,7 @@
 """Unit tests for ConversationService."""
 
+from conftest import FAKE_GREETING
+
 from application.services.conversation_service import (
     MIN_TURNS,
     ConversationService,
@@ -53,16 +55,26 @@ class TestAssessmentReadiness:
         assert not svc.assessment_ready
 
 
-class TestStartInterview:
-    async def test_streams_greeting_tokens(self, fake_llm) -> None:
+class TestRecordGreeting:
+    def test_adds_assistant_message(self, fake_llm) -> None:
         svc = ConversationService(fake_llm)
-        tokens = [t async for t in svc.start_interview()]
-        assert len(tokens) > 0
+        svc.record_greeting(FAKE_GREETING)
+        assert len(svc.state.messages) == 1
+        assert svc.state.messages[0].role == "assistant"
 
-    async def test_adds_two_messages_to_state(self, fake_llm) -> None:
+    def test_does_not_increment_turn_count(self, fake_llm) -> None:
+        """Greeting is an assistant message — turn_count only counts user turns."""
         svc = ConversationService(fake_llm)
-        async for _ in svc.start_interview():
+        svc.record_greeting(FAKE_GREETING)
+        assert svc.turn_count == 0
+
+    async def test_greeting_then_send_produces_three_messages(self, fake_llm) -> None:
+        svc = ConversationService(fake_llm)
+        svc.record_greeting(FAKE_GREETING)
+        async for _ in svc.send_message("Hello"):
             pass
-        assert len(svc.state.messages) == 2
-        assert svc.state.messages[0].role == "user"
-        assert svc.state.messages[1].role == "assistant"
+        # greeting (assistant) + user message + assistant response
+        assert len(svc.state.messages) == 3
+        assert svc.state.messages[0].role == "assistant"
+        assert svc.state.messages[1].role == "user"
+        assert svc.state.messages[2].role == "assistant"

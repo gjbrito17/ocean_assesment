@@ -13,6 +13,7 @@ from pathlib import Path
 
 import dspy
 import pytest
+from conftest import FAKE_GREETING
 
 from application.services.assessment_service import AssessmentService
 from application.services.conversation_service import (
@@ -25,30 +26,6 @@ from infrastructure.repositories.dspy_repository import DspyRepository
 
 MAX_TURNS = 20  # safety cap to prevent infinite loops
 TRANSCRIPT_PATH = Path.cwd() / "e2e_test_transcript.txt"
-
-
-# ------------------------------------------------------------------
-# LLM reachability check
-# ------------------------------------------------------------------
-
-
-def _llm_is_reachable() -> bool:
-    """Return True if the LLM server accepts TCP connections."""
-    settings = get_settings()
-    parsed = urllib.parse.urlparse(settings.llm_base_url)
-    host = parsed.hostname or "localhost"
-    port = parsed.port or 80
-    try:
-        with socket.create_connection((host, port), timeout=2):
-            return True
-    except OSError:
-        return False
-
-
-pytestmark = pytest.mark.skipif(
-    not _llm_is_reachable(),
-    reason="LLM server is not reachable",
-)
 
 
 class UserResponse(dspy.Signature):
@@ -65,18 +42,11 @@ class UserResponse(dspy.Signature):
     )
 
 
-# ------------------------------------------------------------------
-# Test
-# ------------------------------------------------------------------
-
-
 async def test_live_interview_and_assessment() -> None:
     """Full conversation: real LLM interviews a simulated user."""
     settings = get_settings()
     llm = DspyRepository(settings)
 
-    # Disable DSPy cache so responses stream live (cached responses
-    # bypass the StreamListener and produce 0 tokens).
     llm._lm.cache = False
     dspy.configure(lm=llm._lm)
 
@@ -87,19 +57,13 @@ async def test_live_interview_and_assessment() -> None:
     transcript_lines: list[str] = []
 
     # Phase 1 — assistant greeting
-    greeting_tokens: list[str] = []
-    async for token in conversation_svc.start_interview():
-        greeting_tokens.append(token)
-
-    assistant_text = "".join(greeting_tokens)
-    assert len(assistant_text) > 0, "Assistant should produce a greeting"
-    transcript_lines.append(f"Assistant: {assistant_text}")
+    conversation_svc.record_greeting(FAKE_GREETING)
 
     # Phase 2 — interview loop
     turns = 0
     while not conversation_svc.assessment_ready and turns < MAX_TURNS:
         # Simulated user answers the interviewer's question
-        result = user_sim(question=assistant_text)
+        result = user_sim(question=FAKE_GREETING)
         user_answer = result.answer
         transcript_lines.append(f"User: {user_answer}")
 
@@ -120,7 +84,7 @@ async def test_live_interview_and_assessment() -> None:
         f"LLM should signal readiness within {MAX_TURNS} turns"
     )
 
-    # Phase 3 — personality assessment
+    # Personality assessment
     profile = await assessment_svc.assess(conversation_svc.state)
 
     assert len(profile.scores) == 5

@@ -49,6 +49,10 @@ FAKE_PROFILE = PersonalityProfile(
     insight="A curious and cooperative individual with emotional stability.",
 )
 
+FAKE_GREETING = """Hi! I'm going to ask you a few questions to get to know your personality. \
+    There are no right or wrong answers — just share whatever comes naturally.\n\nLet's start: \
+    What do you enjoy doing in your free time, and how do you usually decide what to do?"""
+
 
 class FakeLLMRepository(LLMRepository):
     """Deterministic LLM repository for testing.
