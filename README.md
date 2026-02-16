@@ -6,6 +6,58 @@ This project aims for the C option.
 
 ---
 
+## Setup
+
+**Prerequisites:** Python 3.11+, [uv](https://docs.astral.sh/uv/), and an OpenAI-compatible
+LLM server (e.g. LM Studio)
+
+```bash
+git clone
+cd ocean_project
+uv sync
+cp .env.example .env
+# Edit .env with your LLM server details
+```
+
+### Configuration
+
+| Variable | Default | Description |
+|---|---|---|
+| `LLM_BASE_URL` | `http://localhost:1234/v1` | LLM API endpoint |
+| `LLM_API_KEY` | `lm-studio` | API key |
+| `LLM_MODEL` | `local-model` | Model identifier (without `openai/` prefix) |
+| `LLM_TEMPERATURE` | `0.3` | Sampling temperature |
+| `LLM_MAX_TOKENS` | `7168` | Max tokens per response |
+
+---
+
+## Running
+
+```bash
+uv run ocean            # start the interview
+uv run ocean -v         # with INFO logging
+uv run ocean -vv        # with DEBUG logging
+```
+
+---
+
+## Tests
+
+```bash
+uv run pytest                       # unit + integration (no LLM needed)
+uv run pytest tests/unit -v         # unit only
+uv run pytest tests/integration -v  # integration only
+uv run pytest tests/e2e -v          # end-to-end (requires running LLM)
+```
+
+| Suite | What it tests | LLM required? |
+|---|---|---|
+| **Unit** (`tests/unit/`) | Domain entity validation, service orchestration logic with fakes | No |
+| **Integration** (`tests/integration/`) | Full interview loop + assessment with scripted fake responses | No |
+| **E2E** (`tests/e2e/`) | Real LLM interviews a simulated user (LLM based), produces an actual profile
+
+---
+
 ## Architecture
 
 The codebase follows a layered architecture. Dependencies point 
@@ -66,57 +118,6 @@ e2e_test_transcript.txt             # already run e2e test
 
 ---
 
-## Setup
-
-**Prerequisites:** Python 3.11+, [uv](https://docs.astral.sh/uv/), and an OpenAI-compatible
-LLM server (e.g. LM Studio)
-
-```bash
-git clone
-cd ocean_project
-uv sync
-cp .env.example .env
-# Edit .env with your LLM server details
-```
-
-### Configuration
-
-| Variable | Default | Description |
-|---|---|---|
-| `LLM_BASE_URL` | `http://localhost:1234/v1` | LLM API endpoint |
-| `LLM_API_KEY` | `lm-studio` | API key |
-| `LLM_MODEL` | `local-model` | Model identifier (without `openai/` prefix) |
-| `LLM_TEMPERATURE` | `0.3` | Sampling temperature |
-| `LLM_MAX_TOKENS` | `1024` | Max tokens per response |
-
----
-
-## Running
-
-```bash
-uv run ocean            # start the interview
-uv run ocean -v         # with INFO logging
-uv run ocean -vv        # with DEBUG logging
-```
-
----
-
-## Tests
-
-```bash
-uv run pytest                       # unit + integration (no LLM needed)
-uv run pytest tests/unit -v         # unit only
-uv run pytest tests/integration -v  # integration only
-uv run pytest tests/e2e -v          # end-to-end (requires running LLM)
-```
-
-| Suite | What it tests | LLM required? |
-|---|---|---|
-| **Unit** (`tests/unit/`) | Domain entity validation, service orchestration logic with fakes | No |
-| **Integration** (`tests/integration/`) | Full interview loop + assessment with scripted fake responses | No |
-| **E2E** (`tests/e2e/`) | Real LLM interviews a simulated user (LLM based), produces an actual profile
-
----
 
 ## Analysis & Further work
 
@@ -126,7 +127,7 @@ This version does not implement an agentic or tool-based architecture. The follo
 
 https://aclanthology.org/2025.coling-main.382/
 
-Using several models could've improved the single-model bias. Howver, due to time constraints multi-agent and tool calling approaches were considered out of the scope of the technical assesment.
+Using several models could've improved the single-model bias (qwen3-8b in this case). Howver, due to time constraints multi-agent and tool calling approaches were considered out of the scope of the technical assesment.
 
 Using only one model can introduce systematic bias due to model-specific tendencies and training data. A better solution that I have thought about is using some embeddings models fine-tuned for this kind of tasks.
 
